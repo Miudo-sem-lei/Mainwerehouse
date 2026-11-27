@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>COS Analytics | Importar</title><link rel="stylesheet" href="css/style.css"><script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script></head>
+<body data-page="import">
+<div class="app-shell">
+  <aside class="sidebar"><a class="brand" href="index.html"><span class="brand-mark">I</span><span><b>Irvine's</b><small>COS Analytics</small></span></a><div class="nav-caption">WORKSPACE</div><nav class="side-nav"><a class="nav-link" href="index.html"><span class="nav-ico">▦</span>SOP Details</a><a class="nav-link active" href="import.html"><span class="nav-ico">⇧</span>Importar</a><a class="nav-link" href="dashboard.html"><span class="nav-ico">▥</span>Dashboard</a><a class="nav-link" href="details.html"><span class="nav-ico">☷</span>Detalhes</a></nav><div class="sidebar-bottom"><span class="live-dot"></span>Importação controlada<br><small>Um ficheiro de cada vez</small></div></aside>
+  <main class="main-content">
+    <header class="topbar"><div><div class="eyebrow">DATA WORKFLOW · FY 2027</div><h1>Importar ficheiros</h1><p>Baixa os modelos, preenche-os e carrega cada ficheiro separadamente.</p></div><span class="fy-pill">4 FICHEIROS</span></header>
+    <section class="panel">
+      <div class="panel-heading"><div><div class="section-kicker">PASSO 01</div><h2>Descarregar modelos Excel</h2><p>Os cabeçalhos estão alinhados com a estrutura da planilha SOP FY 2027.</p></div><span class="step-counter">01 / 03</span></div>
+      <div class="template-grid">
+        <article class="template-card"><div class="template-top"><span class="template-icon">OB</span><span class="mini-tag">STOCK INICIAL</span></div><h3>Open Balance</h3><p>Artigo, Descrição, Armazém, Stock e Família opcional.</p><button class="btn btn-outline" data-template="open">↓ Gerar / Baixar modelo</button><a class="model-link" href="templates/Modelo_Open_Balance.xlsx" download>Descarregar modelo incluído no ZIP</a></article>
+        <article class="template-card"><div class="template-top"><span class="template-icon">RC</span><span class="mini-tag">ENTRADAS</span></div><h3>Receipts</h3><p>Data, Família, Artigo, Descrição, Armazém e Qtd. Mov.</p><button class="btn btn-outline" data-template="receipts">↓ Gerar / Baixar modelo</button><a class="model-link" href="templates/Modelo_Receipts.xlsx" download>Descarregar modelo incluído no ZIP</a></article>
+        <article class="template-card"><div class="template-top"><span class="template-icon">CB</span><span class="mini-tag">STOCK FINAL</span></div><h3>Close Balance</h3><p>Artigo, Descrição, Armazém, Stock e Família opcional.</p><button class="btn btn-outline" data-template="close">↓ Gerar / Baixar modelo</button><a class="model-link" href="templates/Modelo_Close_Balance.xlsx" download>Descarregar modelo incluído no ZIP</a></article>
+        <article class="template-card"><div class="template-top"><span class="template-icon">SL</span><span class="mini-tag">VENDAS</span></div><h3>Sales</h3><p>Data, Familia, Cod, Artigo, Arm. e Quantidade.</p><button class="btn btn-outline" data-template="sales">↓ Gerar / Baixar modelo</button><a class="model-link" href="templates/Modelo_Sales.xlsx" download>Descarregar modelo incluído no ZIP</a></article>
+      </div>
+      <div class="note-box"><b>Importante:</b> mantém os nomes dos cabeçalhos. O sistema identifica automaticamente as colunas usadas pela planilha original; não é necessário mapear colunas manualmente. O campo <b>Armazém / Arm.</b> será usado como agrupador de filial.</div>
+    </section>
+    <section class="panel">
+      <div class="panel-heading"><div><div class="section-kicker">PASSO 02</div><h2>Carregar os quatro ficheiros</h2><p>Seleciona um ficheiro por cartão. Podes substituir cada ficheiro individualmente.</p></div><span class="step-counter">02 / 03</span></div>
+      <div class="progress-track"><div id="importProgress" class="progress-fill" style="width:0%"></div></div>
+      <div class="step-list" id="stepList"><span data-step="open"><i>1</i>Open Balance</span><span data-step="receipts"><i>2</i>Receipts</span><span data-step="close"><i>3</i>Close Balance</span><span data-step="sales"><i>4</i>Sales</span></div>
+      <div class="upload-grid">
+        <article class="upload-card" data-card="open"><div class="upload-card-head"><span class="upload-number">01</span><span class="upload-check" id="check-open">○</span></div><h3>Open Balance</h3><p>Inventário inicial por artigo e armazém.</p><label class="file-picker">Selecionar Excel / CSV<input type="file" data-kind="open" accept=".xlsx,.xls,.xlsm,.csv"></label><div class="file-state" id="state-open">Nenhum ficheiro carregado</div></article>
+        <article class="upload-card" data-card="receipts"><div class="upload-card-head"><span class="upload-number">02</span><span class="upload-check" id="check-receipts">○</span></div><h3>Receipts</h3><p>Entradas / movimentos e compras.</p><label class="file-picker">Selecionar Excel / CSV<input type="file" data-kind="receipts" accept=".xlsx,.xls,.xlsm,.csv"></label><div class="file-state" id="state-receipts">Nenhum ficheiro carregado</div></article>
+        <article class="upload-card" data-card="close"><div class="upload-card-head"><span class="upload-number">03</span><span class="upload-check" id="check-close">○</span></div><h3>Close Balance</h3><p>Inventário final por artigo e armazém.</p><label class="file-picker">Selecionar Excel / CSV<input type="file" data-kind="close" accept=".xlsx,.xls,.xlsm,.csv"></label><div class="file-state" id="state-close">Nenhum ficheiro carregado</div></article>
+        <article class="upload-card" data-card="sales"><div class="upload-card-head"><span class="upload-number">04</span><span class="upload-check" id="check-sales">○</span></div><h3>Sales</h3><p>Vendas por família, artigo e armazém.</p><label class="file-picker">Selecionar Excel / CSV<input type="file" data-kind="sales" accept=".xlsx,.xls,.xlsm,.csv"></label><div class="file-state" id="state-sales">Nenhum ficheiro carregado</div></article>
+      </div>
+      <div id="importMessage" class="status-message" role="status">Importa os quatro ficheiros para ativar o processamento.</div>
+    </section>
+    <section class="process-panel"><div><div class="section-kicker">PASSO 03</div><h2>Processar COS</h2><p>Calcula os saldos teóricos, C/S real, variações, COS em quantidades e cobertura.</p></div><button id="processBtn" class="btn btn-primary btn-large" disabled>Processar COS <span>→</span></button></section>
+    <footer class="page-footer">Os dados importados ficam guardados localmente neste navegador (IndexedDB).</footer>
+  </main>
+</div>
+<script src="js/core.js"></script><script src="js/import.js"></script>
+</body></html>

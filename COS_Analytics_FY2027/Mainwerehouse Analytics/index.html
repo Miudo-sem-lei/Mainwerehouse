@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="COS Analytics FY 2027 — controlo de stock e reconciliação por armazém e família.">
+  <title>COS Analytics | SOP Details</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body data-page="home">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">I</span><span><b>Irvine's</b><small>COS Analytics</small></span></a>
+      <div class="nav-caption">WORKSPACE</div>
+      <nav class="side-nav">
+        <a class="nav-link active" href="index.html"><span class="nav-ico">▦</span>SOP Details</a>
+        <a class="nav-link" href="import.html"><span class="nav-ico">⇧</span>Importar</a>
+        <a class="nav-link" href="dashboard.html"><span class="nav-ico">▥</span>Dashboard</a>
+        <a class="nav-link" href="details.html"><span class="nav-ico">☷</span>Detalhes</a>
+      </nav>
+      <div class="sidebar-bottom"><span class="live-dot"></span>Dados guardados neste navegador<br><small>FY 2027 · Quantity reconciliation</small></div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><div><div class="eyebrow">COST OF SALES · QUANTITIES</div><h1>SOP Details</h1><p>Visão inicial organizada por filial/armazém e família de produtos.</p></div><div class="top-actions"><span class="fy-pill">FY 2027</span><a class="btn btn-primary" href="import.html">Importar dados <span>→</span></a></div></header>
+      <section class="status-strip" id="homeStatus"><span class="status-dot"></span><span>A verificar os dados importados…</span></section>
+      <section class="kpi-grid compact-kpis" id="homeKpis">
+        <article class="kpi-card"><span>Opening Stock</span><strong id="homeOpen">—</strong><small>Stock inicial</small></article>
+        <article class="kpi-card"><span>Receipts</span><strong id="homeReceipts">—</strong><small>Entradas do período</small></article>
+        <article class="kpi-card kpi-strong"><span>Actual C/S</span><strong id="homeClose">—</strong><small>Stock final real</small></article>
+        <article class="kpi-card"><span>COS Qty</span><strong id="homeCos">—</strong><small>Consumo calculado</small></article>
+        <article class="kpi-card"><span>Sales</span><strong id="homeSales">—</strong><small>Quantidade vendida</small></article>
+        <article class="kpi-card"><span>Variance</span><strong id="homeVariance">—</strong><small>Actual C/S − Theoretical C/S</small></article>
+      </section>
+      <section class="panel">
+        <div class="panel-heading"><div><div class="section-kicker">OVERVIEW</div><h2>Resumo por filial e família</h2><p>Expande uma filial para consultar famílias e os seus artigos.</p></div><div class="filter-inline"><label for="homeBranchFilter">Filial / Armazém</label><select id="homeBranchFilter"><option value="">Todas</option></select></div></div>
+        <div id="homeGroups" class="branch-groups"><div class="empty-state"><div class="empty-icon">▦</div><h3>Ainda não existem dados processados</h3><p>Descarrega os modelos Excel, preenche cada ficheiro e importa-os separadamente.</p><a href="import.html" class="btn btn-primary">Ir para Importar</a></div></div>
+      </section>
+      <footer class="page-footer">COS Analytics · Cálculos baseados na folha COS do SOP FY 2027.</footer>
+    </main>
+  </div>
+  <script src="js/core.js"></script><script src="js/home.js"></script>
+</body></html>
